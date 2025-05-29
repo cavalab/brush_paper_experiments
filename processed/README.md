@@ -1,0 +1,1 @@
+This is where data preparation scripts will attempt to save the final dataframe with information extracted from MIMIC-IV-ED v2.2.

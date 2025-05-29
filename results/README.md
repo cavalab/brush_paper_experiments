@@ -1,0 +1,1 @@
+This is the default folder for `evaluate_model.py` to store experiments results.
