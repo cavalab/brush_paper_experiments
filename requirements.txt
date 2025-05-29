@@ -1,0 +1,9 @@
+pandas
+pyarrow
+scikit-learn
+numpy
+tqdm
+fire
+joblib
+git+https://github.com/cavalab/brush.git
+git+https://github.com/hengzhe-zhang/PS-Tree.git
