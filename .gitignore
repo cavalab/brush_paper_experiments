@@ -1,3 +1,8 @@
+third-party
+mimic_iv
+.env
+references
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
