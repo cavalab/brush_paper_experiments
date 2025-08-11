@@ -76,10 +76,12 @@ def read_data(
 
         df = df.dropna()
         
+        X, y = None, None
+
         if max_samples is not None and max_samples < df.shape[0]:
             df = df.sample(max_samples, random_state=42) # this random_state is fixed
 
-        elif target == 'score_triage_MAP':
+        if target == 'score_triage_MAP':
             df, relevant_features, task = add_scores.add_score_triage_MAP(df)
             X = df.drop(columns=['score_triage_MAP'])
             y = df['score_triage_MAP']
@@ -116,8 +118,10 @@ def read_data(
             # Removing target and highly-correlated features
             X = df.drop(columns=['heuristic_MAP_high_risk'])
             y = df['heuristic_MAP_high_risk']
+        else:
+            Exception(f'Unknown target {target}!')
     else:
-        Exception(f'Unknown target {target}!')
+        Exception(f'Unknown problem {target}!')
 
     # workaround for brush. TODO: remove it later if I improve how it handles bools
     X = X.astype(float)
