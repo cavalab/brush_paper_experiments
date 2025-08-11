@@ -22,11 +22,11 @@ python submit_jobs.py \
     -n_trials 5 \
     -n_jobs 50 \
     -fold_ns [1,2,3,4,5] \
-    -models "PSTree,Brush,Regression_L2,DecisionTree,RandomForest,FEAT" \
+    -models "PSTree,Brush,Brush_wo_split,Regression_L2,DecisionTree,RandomForest,FEAT" \
     -data-dir $(pwd)/processed/ \
     -results_dir $rdir \
     -max_samples 10000 \
     -targets "score_triage_MAP,score_CART,score_MEWS,heuristic_CART_deterioration,heuristic_MEWS_deterioration,heuristic_MAP_high_risk" \
-    -all_features [True,False] \
+    -all_features [True] \
     -prompt_richnesses [False] \
     -local True 
