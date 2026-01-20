@@ -35,35 +35,6 @@ def add_heuristic_MAP_high_risk(df):
     return df, relevant_features, "classification"
 
 
-def add_score_CCI(df):
-    # Charlson . used in admission prediction
-
-    relevant_features = ['age', 'cci_MI', 'cci_CHF', 'cci_PVD', 'cci_Stroke',
-        'cci_Dementia', 'cci_Pulmonary', 'cci_PUD', 'cci_Rheumatic', 'cci_Liver1',
-        'cci_Liver2', 'cci_DM1', 'cci_DM2', 'cci_Paralysis', 'cci_Renal',
-        'cci_Cancer1', 'cci_Cancer2', 'cci_HIV'] 
-
-    conditions = [
-        (df['age'] < 50),
-        (df['age'] >= 50) & (df['age'] <= 59),
-        (df['age'] >= 60) & (df['age'] <= 69),
-        (df['age'] >= 70) & (df['age'] <= 79),
-        (df['age'] >= 80)
-    ]
-    values = [0, 1, 2, 3, 4]
-    df['score_CCI'] = np.select(conditions, values)    
-    df['score_CCI'] = df['score_CCI'] + df['cci_MI'] + df['cci_CHF'] + df['cci_PVD'] + \
-                      df['cci_Stroke'] + df['cci_Dementia'] + df['cci_Pulmonary'] + \
-                      df['cci_PUD'] + df['cci_Rheumatic'] +df['cci_Liver1']*1 + \
-                      df['cci_Liver2']*3 + df['cci_DM1'] + df['cci_DM2']*2 + \
-                      df['cci_Paralysis']*2 + df['cci_Renal']*2 + \
-                      df['cci_Cancer1']*2 + df['cci_Cancer2']*6 + df['cci_HIV']*6
-
-    print("Variable 'add_score_CCI' successfully added")
-
-    return df, relevant_features, "regression"
-
-
 def add_score_CART(df):
     relevant_features = ['age', 'triage_heartrate', 'triage_resprate', 'triage_dbp']
 
